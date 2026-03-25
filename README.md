@@ -49,33 +49,8 @@ Telegram bot with Click payment integration for delivering Guinness records in U
    ```
 
 4. **Configure `.env` file:**
-   ```env
-   BOT_TOKEN=your_telegram_bot_token
-
-   DB_HOST=localhost
-   DB_PORT=5432
-   DB_USER=postgres
-   DB_PASS=your_password
-   DB_NAME=pul_topish
-
-   CLICK_SERVICE_ID=87085
-   CLICK_MERCHANT_ID=7269
-   CLICK_SECRET_KEY=your_click_secret_key
-   PAYMENT_URL=http://213.230.110.176:9999/pay
-   PAYMENT_WEBHOOK_SECRET=your_webhook_secret
-
-   PORT=3000
-   ADMIN_IDS=your_telegram_id
-
-   # ProgramSoft API (Guinness records)
-   PROGRAMSOFT_API_URL=https://www.programsoft.uz/api
-   PROGRAMSOFT_UZ_SERVICE_ID=15
-   PROGRAMSOFT_EN_SERVICE_ID=101
-   PROGRAMSOFT_RU_SERVICE_ID=149
-   PROGRAMSOFT_UZ_PAGES=30
-   PROGRAMSOFT_EN_PAGES=30
-   PROGRAMSOFT_RU_PAGES=30
-   ```
+   Fill the values locally using `.env.example`.
+   Do not commit `.env` to git.
 
 5. **Create database:**
    ```bash
