@@ -102,7 +102,7 @@ export async function handleAdminPanel(ctx: Context) {
         .text("🔄 Yangilash", "admin:refresh");
 
     const message =
-        `🎯 <b>BIZNES G'OYALARI BOT - ADMIN PANEL</b>\n\n` +
+        `🎯 <b>GINESLAR REKORDI BOT - ADMIN PANEL</b>\n\n` +
         `👋 Xush kelibsiz, admin!\n\n` +
         `📊 Botning to'liq statistikasi va analytics bu yerda.\n` +
         `Kerakli bo'limni tanlang:\n\n` +
@@ -193,7 +193,7 @@ export async function handleAdminPayments(ctx: Context) {
 }
 
 /**
- * G'oyalar statistikasi
+ * Rekordlar statistikasi
  */
 export async function handleAdminPoems(ctx: Context) {
     const userId = ctx.from?.id;
@@ -204,17 +204,17 @@ export async function handleAdminPoems(ctx: Context) {
     const stats = await analyticsService.getJokeStats();
 
     let message =
-        `💼 <b>G'OYALAR STATISTIKASI</b>\n\n` +
+        `🏆 <b>REKORDLAR STATISTIKASI</b>\n\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n` +
-        `📖 <b>Jami g'oyalar:</b> ${stats.totalJokes}\n` +
+        `📖 <b>Jami rekordlar:</b> ${stats.totalJokes}\n` +
         `👁 <b>Jami ko'rishlar:</b> ${stats.totalViews.toLocaleString()}\n` +
         `👍 <b>Jami like:</b> ${stats.totalLikes}\n` +
         `👎 <b>Jami dislike:</b> ${stats.totalDislikes}\n\n` +
-        `📊 <b>O'rtacha ko'rish:</b> ${stats.avgViewsPerJoke} ta/g'oya\n\n`;
+        `📊 <b>O'rtacha ko'rish:</b> ${stats.avgViewsPerJoke} ta/rekord\n\n`;
 
     if (stats.mostViewedJoke) {
         message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
-        message += `🔥 <b>Eng ommabop g'oya:</b>\n`;
+        message += `🔥 <b>Eng ommabop rekord:</b>\n`;
         if (stats.mostViewedJoke.category) {
             message += `🏷️ ${stats.mostViewedJoke.category}\n`;
         }
@@ -224,7 +224,7 @@ export async function handleAdminPoems(ctx: Context) {
 
     if (stats.mostLikedJoke) {
         message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
-        message += `👍 <b>Eng yoqtirilgan g'oya:</b>\n`;
+        message += `👍 <b>Eng yoqtirilgan rekord:</b>\n`;
         if (stats.mostLikedJoke.category) {
             message += `🏷️ ${stats.mostLikedJoke.category}\n`;
         }
@@ -262,7 +262,7 @@ export async function handleAdminFunnel(ctx: Context) {
         `👤 ${stats.step1_start} kishi\n` +
         `📊 100%\n\n` +
         `⬇️ ${stats.conversion_startToView}% o'tdi\n\n` +
-        `<b>Qadam 2:</b> G'oyalarni ko'rganlar\n` +
+        `<b>Qadam 2:</b> Rekordlarni ko'rganlar\n` +
         `📖 ${stats.step2_viewed} kishi\n` +
         `📊 ${stats.conversion_startToView}%\n\n` +
         `⬇️ ${stats.conversion_viewToPaymentClick}% o'tdi\n\n` +
@@ -374,7 +374,7 @@ export async function handleAdminTopUsers(ctx: Context) {
 
     let message =
         `👑 <b>TOP 5 FOYDALANUVCHILAR</b>\n` +
-        `<i>(Eng ko'p sir ko'rganlar)</i>\n\n` +
+        `<i>(Eng ko'p rekord ko'rganlar)</i>\n\n` +
         `━━━━━━━━━━━━━━━━━━━━\n\n`;
 
     topUsers.forEach((user, index) => {
@@ -382,7 +382,7 @@ export async function handleAdminTopUsers(ctx: Context) {
         message += `${medal} <b>#${index + 1}</b>\n`;
         message += `👤 ${user.firstName} (@${user.username})\n`;
         message += `🆔 ${user.telegramId}\n`;
-        message += `💡 ${user.viewedJokes} ta sir ko'rgan\n`;
+        message += `🏆 ${user.viewedJokes} ta rekord ko'rgan\n`;
         message += `💳 ${user.hasPaid ? "✅ To'lov qilgan" : "❌ To'lov qilmagan"}\n\n`;
     });
 

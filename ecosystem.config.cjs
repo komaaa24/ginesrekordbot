@@ -1,7 +1,7 @@
 module.exports = {
     apps: [
         {
-            name: 'biznes-goyalar-bot',
+            name: 'gineslar-rekordi-bot',
             cwd: __dirname,
             script: 'dist/main.js',
             node_args: ['-r', 'dotenv/config'],
